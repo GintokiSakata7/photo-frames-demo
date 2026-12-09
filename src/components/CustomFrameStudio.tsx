@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import {
   Upload,
   Sparkles,
@@ -101,16 +101,17 @@ export const CustomFrameStudio: React.FC<CustomFrameStudioProps> = ({
   });
 
   const [addedToast, setAddedToast] = useState(false);
+  const [lastTriggerTs, setLastTriggerTs] = useState<number | null>(null);
 
-  useEffect(() => {
-    if (!presetTrigger) return;
+  if (presetTrigger && presetTrigger.timestamp !== lastTriggerTs) {
+    setLastTriggerTs(presetTrigger.timestamp);
     setConfig((prev) => ({
       ...prev,
       imageUrl: presetTrigger.imageUrl,
       imageName: presetTrigger.imageName,
       style: presetTrigger.style ?? prev.style,
     }));
-  }, [presetTrigger]);
+  }
 
   const baseSizePrice = STUDIO_SIZE_PRICING[config.sizeLabel]?.basePrice ?? 4290;
   const stylePrice = STUDIO_STYLE_SURCHARGE[config.style] ?? 0;
