@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --color-obsidian: #141210;
+  --color-charcoal: #1E1B18;
+  --color-ivory: #FAF7F2;
+  --color-sand: #F1EAE0;
+  --color-gold: #C89B3C;
+  --color-gold-dark: #A67C24;
+  --color-gold-light: #E8D5A7;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #FAF7F2;
+    color: #181512;
+  }
+}
+
+.font-display {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+/* Realistic acrylic glass specular sheen */
+.acrylic-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.acrylic-sheen::after {
+  content: "";
+  position: absolute;
+  inset: -40% -60%;
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.28) 46%,
+    rgba(255, 255, 255, 0.08) 52%,
+    transparent 62%
+  );
+  pointer-events: none;
+  transform: translateX(-15%);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.acrylic-sheen:hover::after {
+  transform: translateX(15%);
+}
+
+/* LED Backlit halo effect */
+.led-glow {
+  box-shadow:
+    0 0 28px 4px rgba(255, 198, 92, 0.45),
+    0 0 60px 10px rgba(232, 168, 56, 0.25),
+    0 20px 35px -10px rgba(0, 0, 0, 0.5);
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F1EAE0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C8BFA8;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #A67C24;
+}
