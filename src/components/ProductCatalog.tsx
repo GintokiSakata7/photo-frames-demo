@@ -67,7 +67,7 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
   }, [products, selectedCategory, searchQuery, sortBy]);
 
   return (
-    <section id="catalog" className="py-10 sm:py-18 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="catalog" className="scroll-mt-24 py-10 sm:py-18 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       {/* Section Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-6 sm:mb-9">
         <div>

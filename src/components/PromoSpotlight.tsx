@@ -5,11 +5,15 @@ import {
   ChevronLeft,
   ChevronRight,
 } from 'lucide-react';
-import type { ProductCategory } from '../types';
+import type { CustomFrameConfig, ProductCategory } from '../types';
 
 interface PromoSpotlightProps {
   onSelectCategory: (cat: ProductCategory) => void;
-  onOpenStudio: () => void;
+  onOpenStudio: (preset?: {
+    imageUrl: string;
+    imageName: string;
+    style: CustomFrameConfig['style'];
+  }) => void;
 }
 
 const STYLE_SHORTCUTS: Array<{ label: string; sub: string; category: ProductCategory; image: string }> = [
@@ -36,6 +40,7 @@ const PROMO_CAMPAIGNS: Array<{
   spotlightThumb: string;
   spotlightName: string;
   spotlightSpec: string;
+  studioStyle: CustomFrameConfig['style'];
 }> = [
   {
     id: 'wall-makeover',
@@ -51,6 +56,7 @@ const PROMO_CAMPAIGNS: Array<{
     spotlightThumb: '/images/gallery-wall-5set.jpg',
     spotlightName: '5-Piece Matte Gallery Set',
     spotlightSpec: 'Includes Archival Mats & Stencil',
+    studioStyle: 'matte-black',
   },
   {
     id: 'sacred-uv',
@@ -66,6 +72,7 @@ const PROMO_CAMPAIGNS: Array<{
     spotlightThumb: '/images/kamadhenu-3d-uv.jpg',
     spotlightName: 'Kamadhenu Sacred 3D UV',
     spotlightSpec: 'SS-304 Standoffs • 25-Yr Guarantee',
+    studioStyle: 'gold-emboss',
   },
   {
     id: 'couple-gifts',
@@ -81,6 +88,7 @@ const PROMO_CAMPAIGNS: Array<{
     spotlightThumb: '/images/couple-mosaic-collage.jpg',
     spotlightName: 'Couple B&W Mosaic Frame',
     spotlightSpec: 'Color-Pop Cutout • Gift Ready',
+    studioStyle: 'shadow-box',
   },
 ];
 
@@ -290,7 +298,13 @@ export const PromoSpotlight: React.FC<PromoSpotlightProps> = ({
 
                 <button
                   type="button"
-                  onClick={onOpenStudio}
+                  onClick={() =>
+                    onOpenStudio({
+                      imageUrl: campaign.spotlightThumb,
+                      imageName: campaign.spotlightName,
+                      style: campaign.studioStyle,
+                    })
+                  }
                   className="inline-flex items-center justify-center px-5 py-3 sm:py-3.5 rounded-full bg-white/12 hover:bg-white/20 border border-white/25 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
                 >
                   Customize Yours • {campaign.priceHighlight}

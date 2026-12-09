@@ -4,7 +4,7 @@ import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { PromoSpotlight } from './components/PromoSpotlight';
 import { ProductCatalog } from './components/ProductCatalog';
-import { CustomFrameStudio } from './components/CustomFrameStudio';
+import { CustomFrameStudio, type StudioPresetTrigger } from './components/CustomFrameStudio';
 import { CraftsmanshipSection } from './components/CraftsmanshipSection';
 import { BulkInquirySection } from './components/BulkInquirySection';
 import { ProductDetailModal } from './components/ProductDetailModal';
@@ -57,6 +57,7 @@ export function App() {
   const [trackOrderId, setTrackOrderId] = useState<string | undefined>(undefined);
   const [couponApplied, setCouponApplied] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [studioPreset, setStudioPreset] = useState<StudioPresetTrigger | null>(null);
 
   useEffect(() => {
     try {
@@ -90,10 +91,18 @@ export function App() {
   };
 
   const scrollToSection = (id: string) => {
-    const el = document.getElementById(id);
+    const targetId = id === 'custom-studio' ? 'custom-frame-preview' : id;
+    const el = document.getElementById(targetId) ?? document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
+  };
+
+  const handleOpenStudioWithCampaign = (preset?: Omit<StudioPresetTrigger, 'timestamp'>) => {
+    if (preset) {
+      setStudioPreset({ ...preset, timestamp: Date.now() });
+    }
+    scrollToSection('custom-frame-preview');
   };
 
   const handleCategoryFromPromo = (category: ProductCategory) => {
@@ -189,13 +198,13 @@ export function App() {
       <main className="flex-1">
         <Hero
           onExploreCatalog={() => scrollToSection('catalog')}
-          onOpenStudio={() => scrollToSection('custom-studio')}
+          onOpenStudio={() => handleOpenStudioWithCampaign()}
         />
 
-        <div id="promo-offers">
+        <div id="promo-offers" className="scroll-mt-24">
           <PromoSpotlight
             onSelectCategory={handleCategoryFromPromo}
-            onOpenStudio={() => scrollToSection('custom-studio')}
+            onOpenStudio={(preset) => handleOpenStudioWithCampaign(preset)}
           />
         </div>
 
@@ -208,10 +217,11 @@ export function App() {
           onToggleWishlist={handleToggleWishlist}
           onSelectProduct={setSelectedProduct}
           onQuickAdd={handleQuickAdd}
-          onOpenCustomStudio={() => scrollToSection('custom-studio')}
+          onOpenCustomStudio={() => handleOpenStudioWithCampaign()}
         />
 
         <CustomFrameStudio
+          presetTrigger={studioPreset}
           onAddCustomToCart={(item) => {
             handleAddToCart(item);
           }}
